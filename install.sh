@@ -1,10 +1,31 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SRC_DIR="$SCRIPT_DIR/herdr-app"
+REPO_URL="${DOTFILES_REPO_URL:-https://github.com/uhvesta/dotfiles.git}"
 TARGET_DIR="${HERDR_APP_HOME:-${XDG_CONFIG_HOME:-$HOME/.config}/herdr-app}"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
+TMP_DIR=""
+
+cleanup() {
+  if [[ -n "$TMP_DIR" && -d "$TMP_DIR" ]]; then
+    rm -rf "$TMP_DIR"
+  fi
+}
+trap cleanup EXIT
+
+SCRIPT_DIR=""
+if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
+  SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+
+if [[ -n "$SCRIPT_DIR" && -d "$SCRIPT_DIR/herdr-app" ]]; then
+  SRC_DIR="$SCRIPT_DIR/herdr-app"
+else
+  TMP_DIR="$(mktemp -d)"
+  echo "Cloning $REPO_URL into $TMP_DIR..."
+  git clone --depth 1 "$REPO_URL" "$TMP_DIR" >/dev/null
+  SRC_DIR="$TMP_DIR/herdr-app"
+fi
 
 if [[ ! -d "$SRC_DIR" ]]; then
   echo "Error: source directory not found: $SRC_DIR" >&2

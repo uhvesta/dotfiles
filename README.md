@@ -13,10 +13,16 @@ Personal configuration files and install script.
 
 ## Install
 
+### One-liner (downloads to a temp directory, installs, and cleans up)
+
 ```bash
-git clone https://github.com/uhvesta/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./install.sh
+curl -fsSL https://raw.githubusercontent.com/uhvesta/dotfiles/main/install.sh | bash
+```
+
+### Or clone and run locally
+
+```bash
+git clone https://github.com/uhvesta/dotfiles.git ~/dotfiles && ~/dotfiles/install.sh
 ```
 
 `install.sh` copies the files into `~/.config/herdr-app` (or `$HERDR_APP_HOME` if set), backs up any modified existing files as `*.bak-<timestamp>`, and runs `herdr-app check` on each installed mod if `herdr-app` is available.

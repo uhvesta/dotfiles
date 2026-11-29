@@ -10,7 +10,6 @@ Personal configuration files and install script.
   - `cmd-shift-h` / `cmd-shift-l` — previous / next tab (`layout.switch` unbound)
   - `cmd-j` / `cmd-k` — next / previous agent
 - `settings.json` — Dark appearance, zoom, font size, and preferences
-- `layouts/board.json` & `mods/board/` — [Board](https://herdr.dev/layouts/herdrdev/board) layout
 
 ## Install
 
